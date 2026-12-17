@@ -154,6 +154,7 @@ export function MyEditPage() {
                     type="text"
                     value={nickname}
                     onChange={(e) => handleNicknameChange(e.target.value)}
+                    disabled={updateMeMutation.isPending}
                     className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg pr-20 text-sm outline-none focus:border-[#2563eb]"
                   />
                   <button
