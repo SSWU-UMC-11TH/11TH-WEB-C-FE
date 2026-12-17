@@ -1,4 +1,10 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Outlet,
+  redirect,
+  useNavigate,
+} from "@tanstack/react-router";
+import { useEffect } from "react";
 import { useAuthStore } from "../../stores/auth-store";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -15,5 +21,14 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 function AuthenticatedLayout() {
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!accessToken) {
+      navigate({ to: "/login" });
+    }
+  }, [accessToken, navigate]);
+
   return <Outlet />;
 }
