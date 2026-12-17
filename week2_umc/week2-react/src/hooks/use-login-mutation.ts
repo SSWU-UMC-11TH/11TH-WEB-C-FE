@@ -10,10 +10,14 @@ export function useLoginMutation() {
 
   return useMutation({
     mutationFn: login,
-    onSuccess: (response) => {
+    onSuccess: async(response) => {
+      await queryClient.cancelQueries({ queryKey: ["members", "me"] });
+      await queryClient.cancelQueries({ queryKey: ["favorites"] });
+      queryClient.removeQueries({ queryKey: ["members", "me"] });
+      queryClient.removeQueries({ queryKey: ["favorites"] });
+
       setAccessToken(response.result.accessToken);
       alert("로그인에 성공했어요.");
-      queryClient.invalidateQueries({ queryKey: ["members", "me"] });
       navigate({ to: "/" });
     },
     onError: () => {
