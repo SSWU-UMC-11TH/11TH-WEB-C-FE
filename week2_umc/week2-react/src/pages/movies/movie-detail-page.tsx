@@ -72,8 +72,8 @@ export function MovieDetailPage() {
         comment: review,
       });
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["ratings", "member", memberId] });
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["ratings", "member", memberId] });
       alert(existingRating ? "평점이 수정되었습니다." : "평점이 등록되었습니다.");
     },
     onError: () => {
@@ -84,8 +84,8 @@ export function MovieDetailPage() {
   // 4. 평점 삭제 뮤테이션
   const deleteRatingMutation = useMutation({
     mutationFn: () => deleteRating(existingRating!.ratingId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["ratings", "member", memberId] });
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["ratings", "member", memberId] });
       setRating(0);
       setReview("");
       alert("평점이 삭제되었습니다.");
@@ -95,6 +95,8 @@ export function MovieDetailPage() {
     },
   });
 
+  const isRatingsReady = !memberId || memberRatingsQuery.isSuccess;
+
   const handleSaveReview = () => {
     if (!memberId) {
       if (confirm("로그인이 필요한 기능입니다. 로그인 페이지로 이동할까요?")) {
@@ -102,6 +104,7 @@ export function MovieDetailPage() {
       }
       return;
     }
+    if (!memberRatingsQuery.isSuccess) return;
     if (rating === 0) {
       alert("별점을 선택해 주세요!");
       return;
@@ -299,27 +302,41 @@ export function MovieDetailPage() {
               />
 
               {/* 저장 / 수정 / 삭제 버튼 */}
-              <div className="flex items-center gap-[8px]">
+              {memberId && memberRatingsQuery.isError ? (
                 <button
                   type="button"
-                  onClick={handleSaveReview}
-                  disabled={isSubmitting}
-                  className="flex-1 py-[12px] bg-[#1e293b] hover:bg-[#0f172a] text-white text-[13px] font-[600] rounded-[10px] transition-colors active:scale-95 cursor-pointer disabled:opacity-60"
+                  onClick={() => memberRatingsQuery.refetch()}
+                  className="w-full py-[12px] bg-white hover:bg-[#f9fafb] text-[#dc2626] border border-[#fecaca] text-[13px] font-[600] rounded-[10px] transition-colors cursor-pointer"
                 >
-                  {existingRating ? "평점 수정" : "평점 저장"}
+                  평점 정보 불러오기 실패 · 다시 시도
                 </button>
-
-                {existingRating && (
+              ) : (
+                <div className="flex items-center gap-[8px]">
                   <button
                     type="button"
-                    onClick={handleDeleteReview}
-                    disabled={isSubmitting}
-                    className="px-[16px] py-[12px] bg-white hover:bg-[#fef2f2] text-[#dc2626] border border-[#fecaca] text-[13px] font-[600] rounded-[10px] transition-colors active:scale-95 cursor-pointer disabled:opacity-60"
+                    onClick={handleSaveReview}
+                    disabled={isSubmitting || !isRatingsReady}
+                    className="flex-1 py-[12px] bg-[#1e293b] hover:bg-[#0f172a] text-white text-[13px] font-[600] rounded-[10px] transition-colors active:scale-95 cursor-pointer disabled:opacity-60"
                   >
-                    삭제
+                    {memberId && memberRatingsQuery.isPending
+                      ? "평점 불러오는 중..."
+                      : existingRating
+                        ? "평점 수정"
+                        : "평점 저장"}
                   </button>
-                )}
-              </div>
+
+                  {existingRating && (
+                    <button
+                      type="button"
+                      onClick={handleDeleteReview}
+                      disabled={isSubmitting || !isRatingsReady}
+                      className="px-[16px] py-[12px] bg-white hover:bg-[#fef2f2] text-[#dc2626] border border-[#fecaca] text-[13px] font-[600] rounded-[10px] transition-colors active:scale-95 cursor-pointer disabled:opacity-60"
+                    >
+                      삭제
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </main>
