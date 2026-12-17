@@ -96,6 +96,10 @@ export function MovieDetailPage() {
   });
 
   const isRatingsReady = !memberId || memberRatingsQuery.isSuccess;
+  const isRatingUnchanged = existingRating
+  ? rating === existingRating.score &&
+    review.trim() === (existingRating.comment ?? "").trim()
+  : false;
 
   const handleSaveReview = () => {
     if (!memberId) {
@@ -109,6 +113,10 @@ export function MovieDetailPage() {
       alert("별점을 선택해 주세요!");
       return;
     }
+    if (isRatingUnchanged) {
+    alert("변경된 내용이 없습니다.");
+    return;
+  }
     saveRatingMutation.mutate();
   };
 
@@ -315,8 +323,8 @@ export function MovieDetailPage() {
                   <button
                     type="button"
                     onClick={handleSaveReview}
-                    disabled={isSubmitting || !isRatingsReady}
-                    className="flex-1 py-[12px] bg-[#1e293b] hover:bg-[#0f172a] text-white text-[13px] font-[600] rounded-[10px] transition-colors active:scale-95 cursor-pointer disabled:opacity-60"
+                    disabled={isSubmitting || !isRatingsReady || isRatingUnchanged}
+                    className="flex-1 py-[12px] bg-[#1e293b] hover:bg-[#0f172a] text-white text-[13px] font-[600] rounded-[10px] transition-colors active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {memberId && memberRatingsQuery.isPending
                       ? "평점 불러오는 중..."
