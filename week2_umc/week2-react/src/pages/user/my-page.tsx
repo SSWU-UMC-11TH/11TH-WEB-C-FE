@@ -86,6 +86,19 @@ export function MyPage() {
             <p className="text-xs text-gray-400 py-8 text-center">
               즐겨찾기 목록을 불러오는 중...
             </p>
+          ) : favoritesQuery.isError ? (
+            <div className="py-8 text-center space-y-2">
+              <p className="text-xs text-red-500">
+                즐겨찾기 목록을 불러오지 못했습니다.
+              </p>
+              <button
+                type="button"
+                onClick={() => favoritesQuery.refetch()}
+                className="px-3 py-1.5 bg-white border border-gray-300 rounded-md text-xs text-gray-700 hover:bg-gray-50 cursor-pointer"
+              >
+                다시 시도
+              </button>
+            </div>
           ) : favorites.length === 0 ? (
             <p className="text-xs text-gray-400 py-8 text-center">
               즐겨찾기한 영화가 없습니다.
