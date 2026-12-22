@@ -1,0 +1,3 @@
+module.exports=[(()=>{"use strict";return[52738,a=>{var b=a.i(45056),c=a.i(58819);a.s(["default",0,function(){return(0,b.jsx)(c.MyPage,{})}])},10053,a=>{let b=(0,a.i(75056).registerClientReference)(function(){throw Error("Attempted to call MyPage() from the server but MyPage is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/src/screens/user/my-page.tsx","MyPage");a.s(["MyPage",0,b])},58819,a=>{var b=a.i(10053);a.n(b)}]})(),43926,function(a){a.n(a.i(52738))}];
+
+//# sourceMappingURL=src_1t_x7y_s-n320._.js.map

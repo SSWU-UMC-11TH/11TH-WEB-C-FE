@@ -1,0 +1,3 @@
+module.exports=[(()=>{"use strict";return[16594,a=>{var b=a.i(45056),c=a.i(49543);a.s(["default",0,function(){return(0,b.jsx)(c.LoginPage,{})}])},32668,a=>{let b=(0,a.i(75056).registerClientReference)(function(){throw Error("Attempted to call LoginPage() from the server but LoginPage is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/src/screens/auth/login-page.tsx","LoginPage");a.s(["LoginPage",0,b])},49543,a=>{var b=a.i(32668);a.n(b)}]})(),9789,function(a){a.n(a.i(16594))}];
+
+//# sourceMappingURL=src_0au_xiw06pl4x._.js.map

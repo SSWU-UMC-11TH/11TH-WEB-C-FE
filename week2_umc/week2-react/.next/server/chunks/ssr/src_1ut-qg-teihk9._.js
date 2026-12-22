@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[28457,a=>{var b=a.i(1765),c=a.i(40678);let d=b.f.create({baseUrl:`${c.f.tmdbApiBaseUrl}/`,headers:{Authorization:`Bearer ${c.f.tmdbAccessToken}`}});a.s(["f",0,d])},78212,a=>{a.s(["D",0,function(a){return a?`https://image.tmdb.org/t/p/w500${a}`:null},"N",0,function(a){return a?`https://image.tmdb.org/t/p/w1280${a}`:null}])}];})()
+
+//# sourceMappingURL=src_1ut-qg-teihk9._.js.map

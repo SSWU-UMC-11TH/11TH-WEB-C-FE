@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[20970,a=>{var b=a.i(28457);a.s(["f",0,function(a){return b.f.get(`movie/${a}`,{searchParams:{language:"ko-KR"}}).json()}])},28457,a=>{var b=a.i(1765),c=a.i(40678);let d=b.f.create({baseUrl:`${c.f.tmdbApiBaseUrl}/`,headers:{Authorization:`Bearer ${c.f.tmdbAccessToken}`}});a.s(["f",0,d])},78212,a=>{a.s(["D",0,function(a){return a?`https://image.tmdb.org/t/p/w500${a}`:null},"N",0,function(a){return a?`https://image.tmdb.org/t/p/w1280${a}`:null}])}];})()
+
+//# sourceMappingURL=src_1t_28fe4w1ip1._.js.map

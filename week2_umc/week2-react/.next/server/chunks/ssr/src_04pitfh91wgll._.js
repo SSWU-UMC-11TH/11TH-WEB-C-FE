@@ -1,0 +1,3 @@
+module.exports=[(()=>{"use strict";return[25244,a=>{var b=a.i(45056),c=a.i(44741);a.s(["default",0,function(){return(0,b.jsx)(c.MovieDetailPage,{})}])},92827,a=>{let b=(0,a.i(75056).registerClientReference)(function(){throw Error("Attempted to call MovieDetailPage() from the server but MovieDetailPage is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/src/screens/movies/movie-detail-page.tsx","MovieDetailPage");a.s(["MovieDetailPage",0,b])},44741,a=>{var b=a.i(92827);a.n(b)}]})(),50036,function(a){a.n(a.i(25244))}];
+
+//# sourceMappingURL=src_04pitfh91wgll._.js.map
