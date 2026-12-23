@@ -29,7 +29,7 @@ const handlePageChange = (nextPage: number) => {
     <div className="w-full min-h-screen flex flex-col bg-[#f4f5f7] font-sans text-[#111]">
       <main className="w-full max-w-[1080px] mx-auto px-[20px] py-[16px] box-border flex-1">
         <h1 className="text-[22px] font-[800] text-left mt-[12px] mb-[16px] text-[#111]">
-          영화 목록
+          지금 인기 있는 영화
         </h1>
 
       {/* 로딩, 에러, 성공 상태별 화면 처리 */}
