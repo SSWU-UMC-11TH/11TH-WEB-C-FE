@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///C:/UMC_11TH_Loki_FE/week2_umc/week2-react/src/app/providers.tsx"],"sourcesContent":["\"use client\";\r\n\r\nimport { QueryClient, QueryClientProvider } from \"@tanstack/react-query\";\r\nimport { useState, type ReactNode } from \"react\";\r\n\r\nexport function Providers({ children }: { children: ReactNode }) {\r\n  const [queryClient] = useState(\r\n    () =>\r\n      new QueryClient({\r\n        defaultOptions: {\r\n          queries: {\r\n            staleTime: 60 * 1000,\r\n            refetchOnWindowFocus: false,\r\n          },\r\n        },\r\n      })\r\n  );\r\n\r\n  return (\r\n    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>\r\n  );\r\n}"],"names":["Providers","children","queryClient","defaultOptions","queries","staleTime","refetchOnWindowFocus","client"],"mappings":";;;;;AAEA;AAAA;AACA;;;AAHA;;;AAKO,SAASA,UAAU,EAAEC,QAAQ,EAA2B;;IAC7D,MAAM,CAACC,YAAY,GAAG,IAAA,uTAAQ;8BAC5B,IACE,IAAI,wSAAW,CAAC;gBACdC,gBAAgB;oBACdC,SAAS;wBACPC,WAAW,KAAK;wBAChBC,sBAAsB;oBACxB;gBACF;YACF;;IAGJ,qBACE,2UAAC,sVAAmB;QAACC,QAAQL;kBAAcD;;;;;;AAE/C;GAhBgBD;KAAAA"}}]
-}

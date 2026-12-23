@@ -1,7 +1,0 @@
-{
-  "/(authenticated)/my/page": "app/(authenticated)/my/page.js",
-  "/login/page": "app/login/page.js",
-  "/movies/[movieId]/page": "app/movies/[movieId]/page.js",
-  "/page": "app/page.js",
-  "/search/page": "app/search/page.js"
-}

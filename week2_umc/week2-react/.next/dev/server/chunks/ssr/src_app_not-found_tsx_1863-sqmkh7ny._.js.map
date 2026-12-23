@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///C:/UMC_11TH_Loki_FE/week2_umc/week2-react/src/app/not-found.tsx"],"sourcesContent":["export default function NotFound() {\r\n  return <main>페이지를 찾을 수 없어요.</main>;\r\n}"],"names":["NotFound"],"mappings":";;;;;;AAAe,SAASA;IACtB,qBAAO,6VAAC;kBAAK;;;;;;AACf"}}]
-}
