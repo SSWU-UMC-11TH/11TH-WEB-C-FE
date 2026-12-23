@@ -1,5 +1,8 @@
-import { Link, useNavigate, useParams } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BookmarkButton } from "../../components/bookmark-button";
 import { getTmdbPosterUrl, getTmdbBackdropUrl } from "../../utils/movies/tmdb-image";
@@ -13,8 +16,9 @@ import { updateRating } from "../../api/ratings/update-rating";
 import { deleteRating } from "../../api/ratings/delete-rating";
 
 export function MovieDetailPage() {
-  const { movieId } = useParams({ from: "/movies/$movieId" });
-  const navigate = useNavigate();
+const params = useParams<{ movieId: string }>();
+const movieId = params?.movieId;
+  const router = useRouter();
   const queryClient = useQueryClient();
 
   const accessToken = useAuthStore((state) => state.accessToken);
@@ -97,14 +101,14 @@ export function MovieDetailPage() {
 
   const isRatingsReady = !memberId || memberRatingsQuery.isSuccess;
   const isRatingUnchanged = existingRating
-  ? rating === existingRating.score &&
-    review.trim() === (existingRating.comment ?? "").trim()
-  : false;
+    ? rating === existingRating.score &&
+      review.trim() === (existingRating.comment ?? "").trim()
+    : false;
 
   const handleSaveReview = () => {
     if (!memberId) {
       if (confirm("로그인이 필요한 기능입니다. 로그인 페이지로 이동할까요?")) {
-        navigate({ to: "/login" });
+        router.push("/login");
       }
       return;
     }
@@ -114,9 +118,9 @@ export function MovieDetailPage() {
       return;
     }
     if (isRatingUnchanged) {
-    alert("변경된 내용이 없습니다.");
-    return;
-  }
+      alert("변경된 내용이 없습니다.");
+      return;
+    }
     saveRatingMutation.mutate();
   };
 
@@ -136,7 +140,7 @@ export function MovieDetailPage() {
             올바르지 않은 영화 번호예요.
           </h2>
           <Link
-            to="/"
+            href="/"
             className="text-[13px] text-[#2563eb] underline mt-[12px] inline-block"
           >
             영화 목록으로 돌아가기
@@ -168,7 +172,7 @@ export function MovieDetailPage() {
               : "영화를 찾을 수 없어요."}
           </h2>
           <Link
-            to="/"
+            href="/"
             className="text-[13px] text-[#2563eb] underline mt-[12px] inline-block"
           >
             영화 목록으로 돌아가기
@@ -210,7 +214,7 @@ export function MovieDetailPage() {
 
           <div className="relative max-w-[1080px] mx-auto h-full px-[20px] py-[20px] flex flex-col justify-between box-border">
             <Link
-              to="/"
+              href="/"
               className="text-[13px] text-[#e5e7eb] hover:text-white no-underline flex items-center gap-[4px] w-fit"
             >
               &lt; 영화 목록

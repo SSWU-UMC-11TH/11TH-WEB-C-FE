@@ -1,4 +1,6 @@
-import { useNavigate } from "@tanstack/react-router";
+"use client";
+
+import { useRouter } from "next/navigation";
 import { useQuery, useQueries } from "@tanstack/react-query"; 
 import { FiUser } from "react-icons/fi";
 import { getMe } from "../../api/members/me";
@@ -8,7 +10,7 @@ import { useAuthStore } from "../../stores/auth-store";
 
 const TMDB_IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500"; 
 export function MyPage() {
-  const navigate = useNavigate();
+  const router = useRouter();
   const accessToken = useAuthStore((state) => state.accessToken);
 
   const meQuery = useQuery({
@@ -34,7 +36,7 @@ export function MyPage() {
   });
 
   const handleGoToEdit = () => {
-    navigate({ to: "/my/edit" });
+    router.push("/my/edit");
   };
 
   return (
@@ -115,10 +117,7 @@ export function MyPage() {
                   <div
                     key={fav.favoriteId}
                     onClick={() =>
-                      navigate({
-                        to: "/movies/$movieId",
-                        params: { movieId: String(fav.movieId) },
-                      })
+                      router.push(`/movies/${fav.movieId}`)
                     }
                     className="flex flex-col items-start w-full group cursor-pointer"
                   >

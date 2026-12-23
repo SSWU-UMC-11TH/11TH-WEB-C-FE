@@ -1,8 +1,10 @@
+"use client";
+
 import { useState } from "react";
 import { checkEmailDuplicate } from "../../api/members/check-email-duplicate";
 import { checkNicknameDuplicate } from "../../api/members/check-nickname-duplicate";
 import {  useSignupMutation } from "../../hooks/use-signup-mutation";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 
 // 유효성 검사 정규식
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -272,7 +274,7 @@ export function SignupPage() {
         <div className="text-center text-sm text-gray-500 pt-2">
           이미 계정이 있나요?{" "}
             <Link
-             to="/login" className="text-blue-500 font-medium hover:underline">
+             href="/login" className="text-blue-500 font-medium hover:underline">
             로그인
           </Link>
         </div>

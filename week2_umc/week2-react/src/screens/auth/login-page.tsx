@@ -1,6 +1,8 @@
+"use client";
+
 import { useState } from "react";
 import { FiMail, FiLock } from "react-icons/fi";
-import{Link} from "@tanstack/react-router";
+import Link from "next/link";
 import { useLoginMutation } from "../../hooks/use-login-mutation";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -105,7 +107,7 @@ const [form, setForm] = useState(DEFAULT_FORM);
         <div className="text-center text-xs text-gray-500 pt-1">
           처음이신가요?{" "}
           <Link
-              to="/signup" className="text-blue-600 font-semibold hover:underline cursor-pointer">
+              href="/signup" className="text-blue-600 font-semibold hover:underline cursor-pointer">
             회원가입
           </Link>
         </div>

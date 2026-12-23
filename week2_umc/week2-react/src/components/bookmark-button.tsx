@@ -1,4 +1,6 @@
-import { useNavigate } from "@tanstack/react-router";
+"use client";
+
+import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getFavoriteStatus } from "../api/favorites/get-favorite-status";
 import { addFavorite } from "../api/favorites/add-favorite";
@@ -15,7 +17,7 @@ export function BookmarkButton({
   movieId,
   variant = "card",
 }: BookmarkButtonProps) {
-  const navigate = useNavigate();
+  const router = useRouter();
   const queryClient = useQueryClient();
   const accessToken = useAuthStore((state) => state.accessToken);
   const isLoggedIn = Boolean(accessToken);
@@ -57,7 +59,7 @@ export function BookmarkButton({
 
     if (!isLoggedIn) {
       if (confirm("로그인이 필요한 기능입니다. 로그인 페이지로 이동할까요?")) {
-        navigate({ to: "/login" });
+        router.push("/login")
       }
       return;
     }

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { FiUser, FiEdit2 } from "react-icons/fi";
 import { useQuery } from "@tanstack/react-query";

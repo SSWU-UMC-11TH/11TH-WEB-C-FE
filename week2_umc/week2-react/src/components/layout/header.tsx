@@ -1,4 +1,7 @@
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "../../utils/cn";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getMe } from "../../api/members/me";
@@ -6,7 +9,8 @@ import { useAuthStore } from "../../stores/auth-store";
 
 export function Header() {
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
+  const router = useRouter();
+  const pathname = usePathname();
   const accessToken = useAuthStore((state) => state.accessToken);
   const setAccessToken = useAuthStore((state) => state.setAccessToken);
 
@@ -18,10 +22,6 @@ export function Header() {
     retry: false,
   });
 
-  const pathname = useRouterState({
-    select: (state) => state.location.pathname,
-  });
-
   const handleLogout = async () => {
     await queryClient.cancelQueries({ queryKey: ["members", "me"] });
     await queryClient.cancelQueries({ queryKey: ["favorites"] });
@@ -29,7 +29,7 @@ export function Header() {
     queryClient.removeQueries({ queryKey: ["favorites"] });
 
     setAccessToken(null);
-    navigate({ to: "/login" });
+    router.push("/login");
   };
 
   return (
@@ -43,7 +43,7 @@ export function Header() {
 
           <nav className="flex gap-[20px]">
             <Link
-              to="/"
+              href="/"
               className={cn(
                 "no-underline text-[13px] font-[600] text-[#6b7280] transition-colors hover:text-[#111111]",
                 pathname === "/" && "text-[#111111] font-bold"
@@ -53,7 +53,7 @@ export function Header() {
             </Link>
 
             <Link
-              to="/search"
+              href="/search"
               className={cn(
                 "no-underline text-[13px] font-[600] text-[#6b7280] transition-colors hover:text-[#111111]",
                 pathname === "/search" && "text-[#111111] font-bold"
@@ -63,7 +63,7 @@ export function Header() {
             </Link>
 
             <Link
-              to="/my"
+              href="/my"
               className={cn(
                 "no-underline text-[13px] font-[600] text-[#6b7280] transition-colors hover:text-[#111111]",
                 pathname === "/my" && "text-[#111111] font-bold"
@@ -77,7 +77,7 @@ export function Header() {
         {/* 오른쪽: 돋보기 아이콘 버튼 및 로그인/마이페이지/로그아웃 버튼 */}
         <div className="flex items-center gap-[12px]">
           <Link
-            to="/search"
+            href="/search"
             className="bg-[#f9fafb] border border-[#f3f4f6] rounded-[8px] w-[34px] h-[34px] flex items-center justify-center text-[#6b7280] cursor-pointer no-underline"
             aria-label="검색"
           >
@@ -98,7 +98,7 @@ export function Header() {
 
           {!accessToken ? (
             <Link
-              to="/login"
+              href="/login"
               className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white border-none rounded-[8px] px-[16px] py-[8px] text-[13px] font-[600] cursor-pointer transition-colors no-underline"
             >
               로그인
@@ -108,7 +108,7 @@ export function Header() {
           ) : (
             <div className="flex items-center gap-[8px]">
               <Link
-                to="/my"
+                href="/my"
                 className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white border-none rounded-[8px] px-[16px] py-[8px] text-[13px] font-[600] cursor-pointer transition-colors no-underline"
               >
                 마이페이지

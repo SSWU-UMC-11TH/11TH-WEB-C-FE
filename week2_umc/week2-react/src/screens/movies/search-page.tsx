@@ -1,12 +1,16 @@
-import { Link, useNavigate, useSearch } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type SubmitEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getTmdbPosterUrl } from "../../utils/movies/tmdb-image";
 import { searchMovies } from "../../api/movies/search-movies";
 
 export function SearchPage() {
-  const { query } = useSearch({ from: "/search" });
-  const navigate = useNavigate({ from: "/search" });
+  const searchParams = useSearchParams();
+  const query = searchParams?.get("query") ?? "";
+  const router = useRouter();
   const [searchText, setSearchText] = useState(query ?? "");
 
   // URL 검색어와 검색창 동기화
@@ -30,9 +34,9 @@ export function SearchPage() {
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextQuery = searchText.trim();
-    navigate({
-      search: nextQuery ? { query: nextQuery } : {},
-    });
+    router.push(
+      nextQuery ? `/search?query=${encodeURIComponent(nextQuery)}` : "/search"
+    );
   }
 
   return (
@@ -121,8 +125,7 @@ export function SearchPage() {
                   >
                     {/* 포스터 이미지 (상세 페이지 링크) */}
                     <Link
-                      to="/movies/$movieId"
-                      params={{ movieId: String(movie.id) }}
+                      href={`/movies/${movie.id}`}
                       className="block shrink-0"
                     >
                       {getTmdbPosterUrl(movie.poster_path) ? (
@@ -143,8 +146,7 @@ export function SearchPage() {
                       <div>
                         <h3 className="text-[15px] font-[700] text-[#111] mb-[4px] truncate">
                           <Link
-                            to="/movies/$movieId"
-                            params={{ movieId: String(movie.id) }}
+                            href={`/movies/${movie.id}`}
                             className="text-inherit no-underline hover:underline"
                           >
                             {movie.title}
@@ -160,8 +162,7 @@ export function SearchPage() {
 
                       {/* 상세 보기 링크 */}
                       <Link
-                        to="/movies/$movieId"
-                        params={{ movieId: String(movie.id) }}
+                        href={`/movies/${movie.id}`}
                         className="text-[12px] font-[700] text-[#2563eb] hover:underline mt-[8px] inline-flex items-center gap-[4px]"
                       >
                         상세 보기 →
