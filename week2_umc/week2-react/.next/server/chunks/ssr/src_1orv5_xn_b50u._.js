@@ -1,0 +1,3 @@
+module.exports=[(()=>{"use strict";return[40267,a=>{var b=a.i(45056),c=a.i(34601);a.s(["default",0,function(){return(0,b.jsx)(c.MyEditPage,{})}])},51233,a=>{let b=(0,a.i(75056).registerClientReference)(function(){throw Error("Attempted to call MyEditPage() from the server but MyEditPage is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/src/screens/user/my-edit-page.tsx","MyEditPage");a.s(["MyEditPage",0,b])},34601,a=>{var b=a.i(51233);a.n(b)}]})(),2409,function(a){a.n(a.i(40267))}];
+
+//# sourceMappingURL=src_1orv5_xn_b50u._.js.map
